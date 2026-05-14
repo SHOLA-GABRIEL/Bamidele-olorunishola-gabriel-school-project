@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bamidele Olorunishola Gabriel — Cybersecurity Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0B1F3A;
+    --gold:   #B8922A;
+    --gold-lt:#D4A94A;
+    --cream:  #FAFAF8;
+    --mist:   #F2F3F1;
+    --ink:    #1A2535;
+    --slate:  #5A6475;
+    --rule:   rgba(11,31,58,.10);
+    --gold-rule: rgba(184,146,42,.30);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER / HERO ── */
+  header {
+    position: relative;
+    background: var(--navy);
+    padding: 80px 6vw 72px;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 90% 110%, rgba(184,146,42,.14) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at -5% -10%, rgba(184,146,42,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* subtle grid lines */
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    color: #fff;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    animation: fadeUp .7s ease both;
+  }
+
+  .matric {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: .78rem;
+    font-weight: 400;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    border: 1px solid var(--gold-rule);
+    padding: 6px 16px;
+    border-radius: 2px;
+    animation: fadeUp .7s .12s ease both;
+  }
+
+  .header-meta {
+    margin-top: 36px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    animation: fadeUp .7s .22s ease both;
+  }
+  .header-tag {
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-tag span { color: var(--gold-lt); }
+
+  /* decorative gold bar */
+  .gold-accent {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    margin-top: 32px;
+    border-radius: 2px;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,248,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 6vw;
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    display: block;
+    padding: 16px 20px;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover { color: var(--navy); border-color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 88px 6vw;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:nth-child(even) { background: var(--mist); }
+
+  .inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .68rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 44px;
+  }
+
+  /* ── PROFESSIONAL SUMMARY ── */
+  .summary-text {
+    font-size: 1.12rem;
+    line-height: 1.85;
+    color: var(--ink);
+    font-weight: 300;
+    max-width: 720px;
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+  }
+  .summary-text strong { font-weight: 500; color: var(--navy); }
+
+  /* ── STATS ROW ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 52px;
+  }
+  .stat {
+    background: var(--cream);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  section:nth-child(even) .stat { background: var(--mist); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-num em { font-style: normal; color: var(--gold); }
+  .stat-label {
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 6px;
+  }
+
+  /* ── TECHNICAL EXPERTISE ── */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .skill-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 32px 28px;
+    background: var(--cream);
+    transition: box-shadow .25s, transform .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .skill-card:hover { box-shadow: 0 12px 40px rgba(11,31,58,.08); transform: translateY(-2px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card-icon {
+    width: 36px; height: 36px;
+    background: rgba(11,31,58,.06);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .skill-card-icon svg { width: 16px; height: 16px; }
+  .skill-card-cat {
+    font-size: .65rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: .78rem;
+    font-weight: 400;
+    color: var(--navy);
+    background: rgba(11,31,58,.05);
+    border: 1px solid rgba(11,31,58,.10);
+    padding: 5px 12px;
+    border-radius: 2px;
+    letter-spacing: .02em;
+  }
+
+  /* ── CASE STUDIES ── */
+  .cases { display: flex; flex-direction: column; gap: 0; }
+  .case {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    transition: background .2s;
+  }
+  .case:last-child { border-bottom: none; }
+  .case-icon-wrap {
+    width: 56px; height: 56px;
+    border: 1px solid var(--gold-rule);
+    border-radius: 4px;
+    background: rgba(184,146,42,.06);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .case-icon-wrap svg { width: 24px; height: 24px; color: var(--gold); }
+  .case-tag {
+    display: inline-block;
+    font-size: .62rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border: 1px solid var(--rule);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .case-desc {
+    font-size: .9rem;
+    color: var(--slate);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+  .case-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .case-pill {
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(184,146,42,.08);
+    border: 1px solid rgba(184,146,42,.20);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── CURRICULUM ── */
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .course-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--cream);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .course-item:hover { border-color: var(--gold-rule); box-shadow: 0 4px 20px rgba(11,31,58,.05); }
+  .course-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .course-name {
+    font-size: .88rem;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .course-name strong { display: block; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+
+  /* ── CONNECT / FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.55);
+    padding: 72px 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 100% 100%, rgba(184,146,42,.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .footer-label {
+    font-size: .65rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 10px;
+  }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+  .connect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .connect-card {
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 6px;
+    padding: 28px 24px;
+    text-decoration: none;
+    transition: border-color .25s, background .25s;
+    display: block;
+  }
+  .connect-card:hover {
+    border-color: var(--gold-rule);
+    background: rgba(184,146,42,.06);
+  }
+  .connect-type {
+    font-size: .62rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 10px;
+  }
+  .connect-value {
+    font-size: .95rem;
+    color: rgba(255,255,255,.85);
+    word-break: break-all;
+  }
+  .footer-rule {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 24px;
+  }
+  .footer-copy {
+    font-size: .72rem;
+    letter-spacing: .06em;
+    color: rgba(255,255,255,.25);
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    section { padding: 64px 5vw; }
+    header { padding: 60px 5vw 56px; }
+    .case { grid-template-columns: 1fr; gap: 16px; }
+    .case-icon-wrap { width: 44px; height: 44px; }
+    .case-icon-wrap svg { width: 18px; height: 18px; }
+    nav a { padding: 14px 14px; font-size: .68rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HERO ═══ -->
+<header>
+  <div class="header-inner">
+    <h1 class="name">Bamidele Olorunishola Gabriel</h1>
+    <div class="matric">Matriculation Number: RUN/CYB/22/13099</div>
+    <div class="header-meta">
+      <div class="header-tag">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Cybersecurity</span>
+      </div>
+      <div class="header-tag">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Redeemer's University Nigeria</span>
+      </div>
+      <div class="header-tag">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Class of 2026</span>
+      </div>
+    </div>
+    <div class="gold-accent"></div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ NAV ════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#summary">Summary</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#casestudies">Case Studies</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ SUMMARY ═ -->
+<section id="summary">
+  <div class="inner">
+    <div class="section-label reveal">Professional Summary</div>
+    <h2 class="section-title reveal">Analytical · Rigorous · Driven</h2>
+    <p class="summary-text reveal">
+      A dedicated cybersecurity undergraduate with a strong foundation in
+      <strong>network defence, digital forensics, and secure systems design</strong>,
+      committed to protecting critical infrastructure through evidence-based,
+      methodical threat analysis. Adept at translating complex technical
+      vulnerabilities into clear, <strong>actionable intelligence</strong> for both
+      technical and non-technical stakeholders. Pursuing a career at the intersection of
+      academia and industry, where rigorous research meets real-world security
+      challenges.
+    </p>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-num">3<em>+</em></div>
+        <div class="stat-label">Years Study</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><em>4</em></div>
+        <div class="stat-label">Major Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12<em>+</em></div>
+        <div class="stat-label">Core Courses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><em>1</em></div>
+        <div class="stat-label">Specialisation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ EXPERTISE ═ -->
+<section id="expertise">
+  <div class="inner">
+    <div class="section-label reveal">Technical Expertise</div>
+    <h2 class="section-title reveal">Skills & Toolset</h2>
+
+    <div class="skill-grid">
+      <!-- Programming -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="skill-card-cat">Programming Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Bash Scripting</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <!-- Toolset -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="skill-card-cat">Security Toolset</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Wireshark</span>
+          <span class="skill-tag">Nmap</span>
+          <span class="skill-tag">Metasploit</span>
+          <span class="skill-tag">Burp Suite</span>
+          <span class="skill-tag">Snort</span>
+        </div>
+      </div>
+
+      <!-- Methodologies -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="skill-card-cat">Methodologies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Penetration Testing</span>
+          <span class="skill-tag">Digital Forensics</span>
+          <span class="skill-tag">Threat Modelling</span>
+          <span class="skill-tag">OSINT</span>
+        </div>
+      </div>
+
+      <!-- Databases & Systems -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="skill-card-cat">Databases & Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Linux (Ubuntu)</span>
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Virtualisation</span>
+        </div>
+      </div>
+
+      <!-- Networking -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="6" rx="1"/><path d="M5 8v3a1 1 0 001 1h12a1 1 0 001-1V8M12 12v4"/></svg>
+        </div>
+        <div class="skill-card-cat">Networking</div>
+        <div class="skill-tags">
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">Firewall Config</span>
+          <span class="skill-tag">VPN</span>
+          <span class="skill-tag">IDS/IPS</span>
+        </div>
+      </div>
+
+      <!-- Frameworks -->
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">
+          <svg fill="none" stroke="var(--navy)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="skill-card-cat">Frameworks & Standards</div>
+        <div class="skill-tags">
+          <span class="skill-tag">NIST CSF</span>
+          <span class="skill-tag">ISO 27001</span>
+          <span class="skill-tag">OWASP Top 10</span>
+          <span class="skill-tag">MITRE ATT&CK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CASE STUDIES ═ -->
+<section id="casestudies">
+  <div class="inner">
+    <div class="section-label reveal">Academic Research</div>
+    <h2 class="section-title reveal">Case Studies & Projects</h2>
+
+    <div class="cases">
+
+      <div class="case reveal">
+        <div class="case-icon-wrap">
+          <!-- Lock -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <div>
+          <div class="case-tag">Network Security · 2024</div>
+          <h3 class="case-title">Packet Analysis & Intrusion Detection on University LAN</h3>
+          <p class="case-desc">Captured and analysed live traffic across the campus network using Wireshark to identify anomalous behaviour consistent with ARP spoofing and port-scan reconnaissance. Designed detection rules within Snort and produced a risk remediation report submitted to the ICT department.</p>
+          <div class="case-pills">
+            <span class="case-pill">Wireshark</span>
+            <span class="case-pill">Snort</span>
+            <span class="case-pill">ARP Spoofing</span>
+            <span class="case-pill">LAN Security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-icon-wrap">
+          <!-- Shield -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <div class="case-tag">Penetration Testing · 2024</div>
+          <h3 class="case-title">Web Application Vulnerability Assessment (OWASP Methodology)</h3>
+          <p class="case-desc">Conducted a structured penetration test against a sandboxed e-commerce application, uncovering SQL injection, cross-site scripting, and broken authentication flaws mapped to the OWASP Top 10. Delivered a full technical report with CVSS-scored findings and developer-ready remediation guidance.</p>
+          <div class="case-pills">
+            <span class="case-pill">Burp Suite</span>
+            <span class="case-pill">SQL Injection</span>
+            <span class="case-pill">XSS</span>
+            <span class="case-pill">OWASP Top 10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-icon-wrap">
+          <!-- Magnifying glass -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div>
+          <div class="case-tag">Digital Forensics · 2023</div>
+          <h3 class="case-title">Disk Image Forensic Analysis — Simulated Insider Threat Scenario</h3>
+          <p class="case-desc">Performed forensic acquisition and analysis of a simulated compromised disk image, recovering deleted files, browser artefacts, and USB device logs to reconstruct an insider data-exfiltration timeline. Applied chain-of-custody procedures and presented findings in a court-admissible evidence format.</p>
+          <div class="case-pills">
+            <span class="case-pill">Autopsy</span>
+            <span class="case-pill">FTK Imager</span>
+            <span class="case-pill">Chain of Custody</span>
+            <span class="case-pill">Insider Threat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-icon-wrap">
+          <!-- Lock alt / C++ -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div>
+          <div class="case-tag">Secure Development · 2023</div>
+          <h3 class="case-title">Implementation of a Secure File Encryption Tool in C++</h3>
+          <p class="case-desc">Designed and built a command-line file encryption utility in C++ implementing AES-256 encryption via the OpenSSL library, with secure key derivation using PBKDF2 and integrity verification through HMAC-SHA256. Evaluated against known attack vectors and documented performance benchmarks.</p>
+          <div class="case-pills">
+            <span class="case-pill">C++</span>
+            <span class="case-pill">AES-256</span>
+            <span class="case-pill">OpenSSL</span>
+            <span class="case-pill">Cryptography</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CURRICULUM ═ -->
+<section id="curriculum">
+  <div class="inner">
+    <div class="section-label reveal">Academic Background</div>
+    <h2 class="section-title reveal">Curriculum Highlights</h2>
+
+    <div class="course-grid">
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Network Security & Cryptography</strong>Protocols, ciphers, PKI, TLS/SSL handshake analysis</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Digital Forensics & Incident Response</strong>Evidence acquisition, chain-of-custody, DFIR frameworks</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Ethical Hacking & Penetration Testing</strong>Reconnaissance, exploitation, post-exploitation methodology</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Database Security & Administration</strong>SQL hardening, access control, injection prevention</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Operating Systems & System Administration</strong>Linux internals, privilege escalation, hardening baselines</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Malware Analysis & Reverse Engineering</strong>Static/dynamic analysis, disassembly, behavioural sandboxing</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Information Security Management</strong>ISO 27001, risk assessment, policy development</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Data Structures & Algorithms (C++)</strong>Efficient computation for security-critical applications</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Cloud Security Fundamentals</strong>IAM, zero-trust architecture, shared responsibility model</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Wireless & Mobile Security</strong>WPA2/3 vulnerabilities, mobile threat landscape, MDM</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Cyber Law & Ethics</strong>NDPA, GDPR overview, responsible disclosure</div>
+      </div>
+      <div class="course-item reveal">
+        <div class="course-dot"></div>
+        <div class="course-name"><strong>Research Methods in Computing</strong>Academic writing, literature review, quantitative analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CONNECT ═ -->
+<footer id="connect">
+  <div class="footer-inner">
+    <div class="footer-label">Connect</div>
+    <h2 class="footer-title">Open to Opportunities &amp; Collaboration</h2>
+
+    <div class="connect-grid">
+      <a href="mailto:bamidele.gabriel@run.edu.ng" class="connect-card">
+        <div class="connect-type">University Email</div>
+        <div class="connect-value">bamidele.gabriel<br>@run.edu.ng</div>
+      </a>
+      <a href="mailto:bamideleg@example.com" class="connect-card">
+        <div class="connect-type">Personal Email</div>
+        <div class="connect-value">bamideleg<br>@example.com</div>
+      </a>
+      <a href="https://linkedin.com/in/bamidele-gabriel" target="_blank" rel="noopener" class="connect-card">
+        <div class="connect-type">LinkedIn</div>
+        <div class="connect-value">linkedin.com/in/<br>bamidele-gabriel</div>
+      </a>
+      <a href="https://github.com/bamidele-gabriel" target="_blank" rel="noopener" class="connect-card">
+        <div class="connect-type">GitHub</div>
+        <div class="connect-value">github.com/<br>bamidele-gabriel</div>
+      </a>
+    </div>
+
+    <hr class="footer-rule">
+    <p class="footer-copy">© 2025 Bamidele Olorunishola Gabriel · RUN/CYB/22/13099 · Redeemer's University Nigeria</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger siblings
+        const siblings = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 70);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.color = '';
+          a.style.borderBottomColor = '';
+          if (a.getAttribute('href') === '#' + e.target.id) {
+            a.style.color = 'var(--navy)';
+            a.style.borderBottomColor = 'var(--gold)';
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
+
+
